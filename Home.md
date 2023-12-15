@@ -1,1 +1,6 @@
-Welcome to the ClassTransform wiki!
+Welcome to the ClassTransform wiki!\
+Check out the sidebar for more information on how to use ClassTransform.
+
+Quick Links:
+ - [Including ClassTransform in your project](Including.md)
+ - [Available Submodules](Submodules.md)
