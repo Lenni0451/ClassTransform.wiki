@@ -130,7 +130,8 @@ public class ExampleTransformer implements IAnnotationHandlerPreprocessor {
 ## IAnnotationCoprocessor
 The `IAnnotationCoprocessor` is a special transformer type that is used to transform `CTransformer` methods before and after they are applied.\
 It can be used to modify the transformer method before the annotation handler parses it and after the annotation handler applies it.\
-It is used for the `CLocalVariable` and `CShared` annotations to add the required local variables to the target method.
+It is used for the `CLocalVariable` and `CShared` annotations to add the required local variables to the target method.\
+The `IAnnotationCoprocessor` is the only transformer type that has a new instance created for every transformer run because it is required to store data about the transformer method in the instance.
 
 Three methods have to be implemented by this transformer type:
  - `MethodNode preprocess(final TransformerManager transformerManager, final ClassNode transformedClass, final MethodNode transformedMethod, final ClassNode transformer, final MethodNode transformerMethod)`
