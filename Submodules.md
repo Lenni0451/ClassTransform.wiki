@@ -19,7 +19,7 @@ Available implementations:
  | `MapClassProvider`                | Takes a `Map<String, byte[]>` and uses it to query classes.                                                                                                                                |
  | `PathClassProvider`               | Takes a `Path` and uses it to resolve classes (class name with `/` instead of `.` and `.class` at the end).                                                                                |
  | `FileSystemClassProvider`         | Uses a `FileSystem` to resolve classes (class name with `/` instead of `.` and `.class` at the end).                                                                                       |
- | `LazyFileClassProvider`           | Takes a collection of `File` and lazily opens a `FileSystem` for each file (class name with `/` instead of `.` and `.class` at the end).                                                   |
+ | `LazyFileClassProvider`           | Takes a collection of `File`s and lazily opens a `FileSystem` for each file (class name with `/` instead of `.` and `.class` at the end).                                                   |
  | `ClosableFileSystemClassProvider` | Uses a `FileSystem` to resolve classes (class name with `/` instead of `.` and `.class` at the end). The `FileSystem` will be closed when the `ClosableFileSystemClassProvider` is closed. |
 
 ## MixinsTranslator
@@ -29,7 +29,7 @@ This submodule provides an `IAnnotationHandlerPreprocessor` implementation that 
 This makes it possible to use the most common Mixins annotations and share the same code between Mixins and ClassTransform.\
 Using ClassTransform annotations in Mixins classes works without any issues and might sometimes be required (see below why).
 
-<b>Due to some differences between Mixins and ClassTransform some features are not support or work differently than in Mixins.
+<b>Due to some differences between Mixins and ClassTransform, some features are not supported or work differently than in Mixins.
 So be aware that there might be some breaking changes when sharing code between Mixins and ClassTransform.</b>
 
 ## MixinsDummy
