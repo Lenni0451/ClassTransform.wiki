@@ -1,8 +1,8 @@
 ClassTransform offers a few submodules that can be used to add additional functionality to ClassTransform.\
 The following submodules are available:
- - AdditionalClassProvider
- - MixinsTranslator
- - MixinsDummy
+- [AdditionalClassProvider](#additionalclassprovider)
+- [MixinsTranslator](#mixinstranslator)
+- [MixinsDummy](#mixinsdummy)
 
 ## AdditionalClassProvider
 Dependency: `net.lenni0451.classtransform:additionalclassprovider`. [Maven Central](https://mvnrepository.com/artifact/net.lenni0451.classtransform/additionalclassprovider) | [Maven Server](https://maven.lenni0451.net/#/releases/net/lenni0451/classtransform/additionalclassprovider)
@@ -27,10 +27,20 @@ Dependency: `net.lenni0451.classtransform:mixinstranslator`. [Maven Central](htt
 
 This submodule provides an `IAnnotationHandlerPreprocessor` implementation that translates Mixins annotations to ClassTransform annotations.\
 This makes it possible to use the most common Mixins annotations and share the same code between Mixins and ClassTransform.\
-Using ClassTransform annotations in Mixins classes works without any issues and might sometimes be required (see below why).
+Using ClassTransform annotations in translated Mixins classes works without any issues and might sometimes be required (see below why).
 
 <b>Due to some differences between Mixins and ClassTransform, some features are not supported or work differently than in Mixins.
 So be aware that there might be some breaking changes when sharing code between Mixins and ClassTransform.</b>
+
+### Registering the MixinsTranslator
+To register the MixinsTranslator you need to call the `addTransformerPreprocessor` method on the `TransformerManager` instance.\
+<b>Make sure to register the translator before registering any transformers that use Mixins annotations.</b>
+
+Example:
+```java
+TransformerManager transformerManager = ...;
+transformerManager.addTransformerPreprocessor(new MixinsTranslator());
+```
 
 ## MixinsDummy
 Dependency: `net.lenni0451.classtransform:mixinsdummy`. [Maven Central](https://mvnrepository.com/artifact/net.lenni0451.classtransform/mixinsdummy) | [Maven Server](https://maven.lenni0451.net/#/releases/net/lenni0451/classtransform/mixinsdummy)
