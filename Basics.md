@@ -12,7 +12,6 @@ The `AMapper` is optional and can be used to remap transformers when injecting i
 Example:
 ```java
 //A BasicClassProvider is used in this example
-//It uses the current class loader to query classes and does not support wildcard imports
 IClassProvider classProvider = new BasicClassProvider();
 TransformerManager transformerManager = new TransformerManager(classProvider/*, mapper*/);
 ```
@@ -118,4 +117,32 @@ transformerManager.addTransformer("net.lenni0451.example.ExampleTransformer2");
 transformerManager.addTransformer("net.lenni0451.example.ExampleTransformer3");
 
 transformerManager.hookInstrumentation(instrumentation);
+```
+
+# Class Provider
+ClassTransform requires an `IClassProvider` to query classes that are required for the transformation (e.g. stack map frame calculation).\
+In the core module, there is only one implementation available: `BasicClassProvider`. It uses the current class loader to query classes and does not support wildcard imports.\
+The [`AdditionalClassProvider`](Submodules#additionalclassprovider) submodule provides a few more implementations that may be useful in some cases.
+
+A class provider can be created by implementing the `IClassProvider` interface.\
+The `byte[] getClass(final String name)` method is used to query classes.\
+The `Map<String, Supplier<byte[]>> getAllClasses()` method is used to get all available classes. This is only used when using a `CTransformer` with a wildcard import.
+
+Example:
+```java
+public class ExampleClassProvider implements IClassProvider {
+
+    @Override
+    public byte[] getClass(final String name) throws ClassNotFoundException {
+        //Query the class
+        return ...;
+    }
+
+    @Override
+    public Map<String, Supplier<byte[]>> getAllClasses() {
+        //Query all classes
+        return ...;
+    }
+
+}
 ```

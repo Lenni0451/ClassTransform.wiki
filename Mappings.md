@@ -31,7 +31,7 @@ AMapper mapper = new ProguardMapper(config, new File(...));
 ```
 
 ## Creating a mapper
-A remapper extends the `AMapper` class and implements the `void init() throws Throwable` method.\
+A remapper extends the `AMapper` class and implements the `void init()` method.\
 The `init` method is called by the `TransformerManager` when the mappings are loaded.
 
 Inside the `init` method, you need to add all mappings into the `remapper` instance which is directly accessible (`this.remapper`).\
