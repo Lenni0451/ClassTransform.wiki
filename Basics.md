@@ -106,3 +106,16 @@ method.invoke(null, args, 0);
 <b>The main method should not be called directly (e.g. `MainClass.main(args, 0)`). This can cause issues with the `ClassLoader`.</b>
 
 Depending on your project setup you might need to change the loader priority. This can be done by calling the `setPriority(priority)` method. The default priority is `CUSTOM_FIRST`.
+
+## Full Example
+```java
+IClassProvider classProvider = new BasicClassProvider();
+TransformerManager transformerManager = new TransformerManager(classProvider);
+transformerManager.addTransformerPreprocessor(new MixinsTranslator());
+
+transformerManager.addTransformer("net.lenni0451.example.ExampleTransformer1");
+transformerManager.addTransformer("net.lenni0451.example.ExampleTransformer2");
+transformerManager.addTransformer("net.lenni0451.example.ExampleTransformer3");
+
+transformerManager.hookInstrumentation(instrumentation);
+```
