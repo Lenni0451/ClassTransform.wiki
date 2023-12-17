@@ -1,9 +1,6 @@
 The `CASM` annotation can be used to inject into a class or method using direct ASM.\
 You get direct access to the `ClassNode` or `MethodNode` and can modify it however you want.\
-The position of `CASM` in the handler chain is at the top or bottom, depending on the `shift` value.
-```java
-@CASM(shift = Shift.BOTTOM)
-```
+The position of `CASM` in the handler chain is at the top or bottom, depending on the `shift` value: `@CASM(shift = Shift.BOTTOM)`.
 
 The code inside the transformer method is executed isolated from the rest of the transformer. <b>Isolated does <u>not</u> mean the code is sandboxed!</b>\
 This means that you can't access any fields from the transformer class. Methods are copied over to the isolated class and can be accessed from there.\
