@@ -48,7 +48,7 @@ ic.setReturnValue("return value");
 ```
 
 ### Accessing the original return value
-When using the `RETURN`, `TAIL` or `THROW` target, the original return value can be accessed using `getReturnValue()` or `castReturnValue()`.\
+When using the `RETURN`, `TAIL` or `THROW` target, the original return value can be accessed using `getReturnValue()` or `castReturnValue()`.
 ```java
 //Accessing the old return value
 @CInject(method = "method", target = @CTarget("RETURN"), cancellable = true)
