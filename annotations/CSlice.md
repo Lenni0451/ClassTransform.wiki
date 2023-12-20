@@ -1,4 +1,4 @@
-The `@CSlice` annotation allows you to specify a range of instructions to target.\
+The `CSlice` annotation allows you to specify a range of instructions to target.\
 It can help to target a specific instruction in a large method with many matching instructions.\
 The slice is optional and can not be used with all annotations. Check out the specific annotation page to see if it supports slices.
 
