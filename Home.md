@@ -5,3 +5,4 @@ Quick Links:
  - [Including ClassTransform in your project](Including)
  - [Available Submodules](Submodules)
  - [Basic Usage](Basics)
+ - [Injection Targets](annotations/CTarget#built-in-types)
