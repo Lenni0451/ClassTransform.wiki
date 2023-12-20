@@ -1,7 +1,8 @@
 The `CTarget` annotation specifies the position in the method to inject into.\
 The `value` field of the annotation specifies the type of the target. Depending on the type, the `target` field has to be used to provide more information on the target.\
 By default, the `shift` field is set to `AFTER` which means the injection will be performed after the target, but it can be changed to `BEFORE` which is the default behavior of Mixins.\
-The `ordinal` allows choosing the target if multiple targets are available. If the ordinal is not set, all targets will be used.
+The `ordinal` allows choosing the target if multiple targets are available. If the ordinal is not set, all targets will be used.\
+A target can be made optional by setting the `optional` field to `true`. If the target is not found, the injection will be skipped instead of throwing an exception.\
 
 ## Built-in types
 The following types are built-in:
