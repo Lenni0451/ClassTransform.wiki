@@ -1,7 +1,7 @@
-# TransformerManager
+## TransformerManager
 The `TransformerManager` is the main class of ClassTransform which is responsible for managing all transformers and applying them to classes.
 
-## Creating a TransformManager
+### Creating a TransformManager
 There are two constructors to choose from:
  - `TransformerManager(IClassProvider)`
  - `TransformerManager(IClassProvider, AMapper)`
@@ -16,7 +16,7 @@ IClassProvider classProvider = new BasicClassProvider();
 TransformerManager transformerManager = new TransformerManager(classProvider/*, mapper*/);
 ```
 
-## Registering Transformers
+### Registering Transformers
 Before registering a transformer you need to decide which transformer type you want to use. Check out the [Transformer Types](TransformerTypes) page for a list of all available transformer types and how to use them.
 
 | Transformer Type                                                                  | Register Method                                                                                       | Additional Information                                                                                                                                                                                                                          |
@@ -28,7 +28,7 @@ Before registering a transformer you need to decide which transformer type you w
 | [IAnnotationHandlerPreprocessor](TransformerTypes#iannotationhandlerpreprocessor) | `addTransformerPreprocessor(annotationHandlerPreprocessor)`                                           |
 | [IAnnotationCoprocessor](TransformerTypes#iannotationcoprocessor)                 | `addCoprocessor(coprocessorSupplier)`                                                                 | A supplier is used to create a new instance of the coprocessor for every transformer.                                                                                                                                                           |
 
-## Manually transforming class bytecode
+### Manually transforming class bytecode
 Manually transforming class bytecode is required when using a custom `ClassLoader` or when transforming classes that are not loaded into the runtime (e.g. transforming `.jar` files).\
 The `TransformerManager` provides the `byte[] transform(final String name, byte[] bytecode)` method for this purpose. There is also an overload that takes an additional `boolean` parameter to calculate the stack map frames (default is `true`).
 
@@ -50,7 +50,7 @@ if (transformedBytecode != null) {
 //Load the class or write it to a file
 ```
 
-## Using a Java Agent
+### Using a Java Agent
 ClassTransform was designed to be used together with a Java Agent which is the recommended way to use ClassTransform as it allows for the most flexibility and is the easiest to use.\
 To use ClassTransform as a Java Agent you can call the `hookInstrumentation(instrumentation)` method with your `Instrumentation` instance. There is also an overload that takes an additional `boolean` parameter to enable hot-swapping support (default is `false` as it causes an overhead).\
 When calling the `hookInstrumentation` method all loaded classes are automatically retransformed.
@@ -68,7 +68,7 @@ Instrumentation instrumentation = ...;
 transformerManager.hookInstrumentation(instrumentation/*, true*/);
 ```
 
-### Manually using the Java Agent
+#### Manually using the Java Agent
 The `TransformerManager` class implements the `ClassFileTransformer` interface which is used by the Java Agent API.\
 This allows you to manually add the `TransformerManager` as a transformer to the `Instrumentation` instance. You need to retransform all loaded classes yourself if required.
 
@@ -84,7 +84,7 @@ instrumentation.addTransformer(transformerManager/*, true*/);
 instrumentation.retransformClasses(...);
 ```
 
-## Using a ClassLoader
+### Using a ClassLoader
 ClassTransform also supports using a custom `ClassLoader` to transform classes. The `InjectionClassLoader` is an implementation that can be used for this purpose.
 
 To use the `InjectionClassLoader` you need to create a new instance and pass the `TransformerManager` and an array of `URL`s to the constructor. Optionally you can also pass a parent `ClassLoader` to the constructor.\
@@ -106,7 +106,7 @@ method.invoke(null, args, 0);
 
 Depending on your project setup you might need to change the loader priority. This can be done by calling the `setPriority(priority)` method. The default priority is `CUSTOM_FIRST`.
 
-## Full Example
+### Full Example
 ```java
 IClassProvider classProvider = new BasicClassProvider();
 TransformerManager transformerManager = new TransformerManager(classProvider);
@@ -119,7 +119,7 @@ transformerManager.addTransformer("net.lenni0451.example.ExampleTransformer3");
 transformerManager.hookInstrumentation(instrumentation);
 ```
 
-# Class Provider
+## Class Provider
 ClassTransform requires an `IClassProvider` to query classes that are required for the transformation (e.g. stack map frame calculation).\
 In the core module, there is only one implementation available: `BasicClassProvider`. It uses the current class loader to query classes and does not support wildcard imports.\
 The [`AdditionalClassProvider`](Submodules#additionalclassprovider) submodule provides a few more implementations that may be useful in some cases.
