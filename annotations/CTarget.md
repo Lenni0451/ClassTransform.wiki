@@ -56,3 +56,21 @@ The `injectionTargets` parameter contains all available injection targets.\
 The `method` parameter is the method that should be targeted.\
 The `target` parameter is the target annotation which contains the target information.\
 The `slice` parameter is the slice annotation which contains the slice information (optional).
+
+## Example
+```java
+//Target all INVOKESTATIC instructions
+@CTarget(value = "OPCODE", target = "INVOKESTATIC")
+
+//Target the second null constant
+@CTarget(value = "CONSTANT", target = "null", ordinal = 1)
+
+//Target the first String.equals() call
+@CTarget(value = "INVOKE", target = "java/lang/String.equals(Ljava/lang/Object;)Z", ordinal = 0)
+
+//Target the last return statement
+@CTarget(value = "TAIL")
+
+//Target the first field access
+@CTarget(value = "FIELD", target = "java/lang/String.length:I", ordinal = 0)
+```
