@@ -6,23 +6,42 @@ A target can be made optional by setting the `optional` field to `true`. If the 
 
 ## Built-in types
 The following types are built-in:
-| Type       | Target                                                        | Supported shifts  | Target information                        |
-| ---------- | ------------------------------------------------------------- | ----------------- | ----------------------------------------- |
-| `HEAD`     | The first instruction in the method                           | `BEFORE`          |                                           |
-| `RETURN`   | All return statements                                         | `BEFORE`          |                                           |
-| `TAIL`     | The last return statement                                     | `BEFORE`          |                                           |
-| `THROW`    | All throw statements                                          | `BEFORE`          |                                           |
-| `INVOKE`   | All method invocations                                        | `BEFORE`, `AFTER` | [Method Target](../Targets#method-target) |
-| `FIELD`    | All field accesses                                            | `BEFORE`, `AFTER` | [Field Target](../Targets#field-target)   |
-| `GETFIELD` | All field reads                                               | `BEFORE`, `AFTER` | [Field Target](../Targets#field-target)   |
-| `PUTFIELD` | All field writes                                              | `BEFORE`, `AFTER` | [Field Target](../Targets#field-target)   |
-| `NEW`      | All object instantiations                                     | `BEFORE`, `AFTER` | Class name with slashes                   |
-| `OPCODE`   | All instructions                                              | `BEFORE`, `AFTER` | Opcode name or value                      |
-| `CONSTANT` | `null`/`int`/`long`/`float`/`double`/`String`/`Type` constant | `BEFORE`, `AFTER` | Constant value                            |
+| Type       | Target                                                        | Supported shifts  | Target information                                              |
+| ---------- | ------------------------------------------------------------- | ----------------- | --------------------------------------------------------------- |
+| `HEAD`     | The first instruction in the method                           | `BEFORE`          |                                                                 |
+| `RETURN`   | All return statements                                         | `BEFORE`          |                                                                 |
+| `TAIL`     | The last return statement                                     | `BEFORE`          |                                                                 |
+| `THROW`    | All throw statements                                          | `BEFORE`          |                                                                 |
+| `INVOKE`   | All method invocations                                        | `BEFORE`, `AFTER` | [Method Target](../Targets#method-target)                       |
+| `FIELD`    | All field accesses                                            | `BEFORE`, `AFTER` | [Field Target](../Targets#field-target)                         |
+| `GETFIELD` | All field reads                                               | `BEFORE`, `AFTER` | [Field Target](../Targets#field-target)                         |
+| `PUTFIELD` | All field writes                                              | `BEFORE`, `AFTER` | [Field Target](../Targets#field-target)                         |
+| `NEW`      | All object instantiations                                     | `BEFORE`, `AFTER` | [Method Target](../Targets#method-target)/Descriptor/Class name |
+| `OPCODE`   | All instructions                                              | `BEFORE`, `AFTER` | Opcode name or value                                            |
+| `CONSTANT` | `null`/`int`/`long`/`float`/`double`/`String`/`Type` constant | `BEFORE`, `AFTER` | Constant value                                                  |
 
 Additional information about the built-in types:
 <details>
-<summary>Opcodes type </summary>
+<summary>New type</summary>
+
+The `NEW` type allows matching all object instantiations.\
+Examples:
+```java
+//Class name with slashes
+@CTarget(value = "NEW", target = "java/lang/String")
+@CTarget(value = "NEW", target = "Ljava/lang/String;")
+//Method target
+@CTarget(value = "NEW", target = "java/lang/String.<init>(Ljava/lang/String;)V")
+@CTarget(value = "NEW", target = "Ljava/lang/String;<init>(Ljava/lang/String;)V")
+//Descriptor
+@CTarget(value = "NEW", target = "(Ljava/lang/String;)V") //Be aware that this does not match the owner!
+//Specific constructor
+//The return type is the class name
+@CTarget(value = "NEW", target = "(Ljava/lang/String;)Ljava/lang/String;")
+```
+</details>
+<details>
+<summary>Opcodes type</summary>
 
 The `OPCODE` type allows matching all instructions with a specific opcode.\
 Examples:
@@ -33,7 +52,7 @@ Examples:
 All Opcodes can be found in the `Opcodes` class in the ASM library.
 </details>
 <details>
-<summary>Constant type </summary>
+<summary>Constant type</summary>
 
 The `CONSTANT` type allows matching all ldc instructions with a specific constant value.\
 Syntax for the `target` field:
