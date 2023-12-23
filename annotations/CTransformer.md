@@ -12,3 +12,21 @@ To specify the target as a string, use the `name` field.
 @CTransformer(name = "com.example.TestClass")
 public class Transformer {
 ```
+
+The `value` and `name` fields can be used together to target multiple classes.
+```java
+@CTransformer(value = TestClass1.class, name = "com.example.TestClass2")
+public class Transformer {
+```
+
+## Targeting multiple classes
+The `value` and `name` fields can be arrays to target multiple classes.\
+Make sure that the transformer methods are compatible with all targeted classes.
+```java
+//Targeting multiple classes using the value field
+@CTransformer(value = {TestClass1.class, TestClass2.class})
+
+//Targeting multiple classes using the name field
+@CTransformer(name = {"com.example.TestClass1", "com.example.TestClass2"})
+public class Transformer {
+```

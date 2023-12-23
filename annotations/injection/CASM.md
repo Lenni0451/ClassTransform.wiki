@@ -17,7 +17,8 @@ public static void transform(final ClassNode classNode) {
 The transformer method has to be `static` and needs to have a single parameter of type `ClassNode` and must return `void`.
 
 ## Transforming a method
-To transform a method, you need to specify the method pattern in the `value` of the annotation (see [Targets](../Targets) for more information).
+To transform a method, you need to specify the method pattern in the `value` of the annotation (see [Targets](../Targets) for more information).\
+The `value` field is an array of strings, so you can specify multiple methods to transform.
 ```java
 @CASM("methodName")
 public static void transform(final MethodNode methodNode) {

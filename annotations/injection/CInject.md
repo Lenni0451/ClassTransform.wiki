@@ -74,6 +74,22 @@ ic.setReturnValue(new Exception());
 throw new Exception();
 ```
 
+## Targeting multiple methods
+The `value` field can be an array of strings to target multiple methods.\
+The transformer method needs to be compatible with all targeted methods.\
+An easy way to do this is to leave out the parameters.
+```java
+@CInject(method = {"method1", "method2"}, ...)
+public void transform(final InjectionCallback ic)
+```
+
+## Specifying multiple targets
+The `target` field can be an array of `CTarget` annotations to specify multiple targets.
+```java
+@CInject(method = "method", target = {@CTarget("HEAD"), @CTarget("RETURN")}, ...)
+public void transform(final InjectionCallback ic)
+```
+
 ## Example
 Original method:
 ```java
