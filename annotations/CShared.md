@@ -68,3 +68,58 @@ public class Transformer2 {
     }
 }
 ```
+
+### Injected code
+Original method:
+```java
+public String method(final String arg) {
+    return "hello " + arg;
+}
+```
+
+Transformer method:
+```java
+@CInject(method = "method", target = @CTarget("HEAD"))
+public void method1(@CShared("shared") String s) {
+    //Your IDE may complain about the variable not being used
+    s = "Hello World!";
+}
+
+@CInject(method = "method", target = @CTarget("RETURN"))
+public void method2(@CShared("shared") String s) {
+    System.out.println(s);
+}
+```
+
+Injected code:
+```java
+public String method(final String arg) {
+    //Shared variables are initialized at the start of the method
+    String shared = null;
+
+    //Create an array to pass the shared variables to the transformer method
+    Object[] sharedVariables = new Object[1];
+    sharedVariables[0] = shared; //Set the variable in the array
+    method1(sharedVariables); //Call the transformer method
+    shared = (String) sharedVariables[0]; //Set the value back to the shared variable
+
+    String s = "hello " + arg; //The original code of the method
+
+    //Same call code as above
+    sharedVariables = new Object[1];
+    sharedVariables[0] = shared;
+    method2(sharedVariables);
+    shared = (String) sharedVariables[0];
+
+    return s; //The original code of the method
+}
+
+//ClassTransform automatically remapped the transformer method to use an Object[]
+public void method1(Object[] sharedVariables) {
+    sharedVariables[0] = "Hello World!";
+}
+
+public void method2(Object[] sharedVariables) {
+    System.out.println(sharedVariables[0]);
+}
+```
