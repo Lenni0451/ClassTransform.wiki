@@ -75,7 +75,7 @@ throw new Exception();
 ```
 
 ## Targeting multiple methods
-The `value` field can be an array of strings to target multiple methods.\
+The `method` field can be an array of strings to target multiple methods.\
 The transformer method needs to be compatible with all targeted methods.\
 An easy way to do this is to leave out the parameters.
 ```java
