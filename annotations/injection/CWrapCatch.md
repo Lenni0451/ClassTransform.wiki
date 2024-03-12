@@ -17,7 +17,9 @@ public ReturnType transform(final Exception e)
 
 ## Targets
 If an entire method should be wrapped, the `target` field of the `CWrapCatch` annotation should be empty.\
-To specify a method call to wrap, you need to specify the method pattern in the `target` of the annotation (see [Targets](../../Targets) for more information).
+To specify a method call to wrap, you need to specify the method pattern in the `target` of the annotation (see [Targets](../../Targets) for more information).\
+When a method call is found multiple times, the `ordinal` field can be used to choose the target.\
+Also, check out [CSlice](CSlice) for more information about how slices work.
 
 ## Targeting multiple methods
 The `value` field can be an array of strings to target multiple methods.\
