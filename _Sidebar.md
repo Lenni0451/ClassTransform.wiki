@@ -7,7 +7,7 @@
   - [Descriptor Targets](Targets)
   - [Transformer Types](TransformerTypes)
   - [Mappings](Mappings)
-- [Annotations](AnnotationList)
+- [Annotations](Annotations)
   - Injection annotations
     - [CASM](CASM)
     - [CInject](CInject)

@@ -59,7 +59,7 @@ The `CTransformer` is the most used transformer type and does not require an int
 It is a class that is annotated with the `@CTransformer` annotation and has as many methods as required to achieve the desired result.\
 This transformer type is the easiest to use but also the most limited one.
 
-The methods can be annotated with any supported annotation (see [Annotations](AnnotationList)).\
+The methods can be annotated with any supported annotation (see [Annotations](Annotations)).\
 The method arguments and return type are dependent on the annotation that is used.
 
 Example:
