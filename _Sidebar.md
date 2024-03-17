@@ -1,1 +1,5 @@
-[Home](Home)
+- Getting started
+  - [Home](Home)
+  - [Including](Including)
+  - [Submodules](Submodules)
+  - [Basics](Basics)
