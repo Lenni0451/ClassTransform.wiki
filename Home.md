@@ -6,3 +6,4 @@ Quick Links:
  - [Available Submodules](Submodules)
  - [Basic Usage](Basics)
  - [Injection Targets](annotations/CTarget#built-in-types)
+ - [Annotations](Annotations)
