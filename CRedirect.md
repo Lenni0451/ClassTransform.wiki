@@ -62,15 +62,7 @@ Also, check out [CSlice](CSlice) for more information about how slices work.
 The `method` field can be an array of strings to target multiple methods.\
 The transformer method needs to be compatible with all targeted methods.
 ```java
-@CInject(method = {"method1", "method2"}, ...)
-public void transform(final String arg)
-```
-
-## Specifying multiple targets
-The `target` field can be an array of `CTarget` annotations to specify multiple targets.\
-The transformer method needs to be compatible with all targets.
-```java
-@CInject(method = "method", target = {@CTarget("HEAD"), @CTarget("RETURN")}, ...)
+@CRedirect(method = {"method1", "method2"}, ...)
 public void transform(final String arg)
 ```
 
