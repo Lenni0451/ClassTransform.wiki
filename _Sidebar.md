@@ -12,6 +12,7 @@
     - [CASM](CASM)
     - [CInject](CInject)
     - [CModifyConstant](CModifyConstant)
+    - [CModifyExpressionValue](CModifyExpressionValue)
     - [COverride](COverride)
     - [CRecordComponent](CRecordComponent)
     - [CRedirect](CRedirect)
