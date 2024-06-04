@@ -21,6 +21,7 @@
   - Hint annotations
     - [CInline](CInline)
     - [CLocalVariable](CLocalVariable)
+    - [CReplaceCallback](CReplaceCallback)
     - [CShadow](CShadow)
     - [CShared](CShared)
     - [CSlice](CSlice)
