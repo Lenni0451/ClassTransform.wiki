@@ -1,4 +1,5 @@
-The `CReplaceCallback` annotation can be used to replace all `InjectionCallback`s used for the `CInject` annotation in the target class.
+The `CReplaceCallback` annotation can be used to replace all `InjectionCallback`s used for the `CInject` annotation in the target class.\
+All checks implemented in the `InjectionCallback` class are reimplemented in plain ASM code resulting in no drawbacks when using this annotation.
 
 This is useful when the `InjectionCallback` class is not available in the target environment.\
 For example:
